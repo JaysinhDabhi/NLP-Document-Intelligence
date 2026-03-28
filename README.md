@@ -378,11 +378,3 @@ nlp-document-intelligence/
 > This license covers the concept documentation, feature designs, visual demonstrations, and written specifications in this repository. It does not grant rights to any proprietary systems at Advantmed or any other company.
 
 ---
-
-## 🙏 Acknowledgements
-
-This idea was born from working as a Medical Records Reviewer at Advantmed, Gandhinagar — where daily hands-on experience with NLP-assisted coding systems revealed the gap that this proposal aims to solve. The insight that NLP must be *document-type-aware* came from observing real-world failure modes that no textbook describes.
-
----
-
-*Built with firsthand domain expertise + frontend development skills · Gandhinagar, Gujarat, India · 2024*
