@@ -1,0 +1,1174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NLP Enhancement Proposal — 7 Feature Demonstrations</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #fafaf8;
+  --ink: #1a1a1a;
+  --rule: #d0cfc8;
+  --muted: #888880;
+
+  /* Feature colours */
+  --f1-bg: #fff9c4; --f1-border: #f9a825; --f1-dark: #e65100;
+  --f1-invalid-bg: #ffebee; --f1-invalid-border: #c62828;
+
+  --f2-bg: #e3f2fd; --f2-border: #1565c0; --f2-dark: #0d47a1;
+
+  --f3a-bg: #f3e5f5; --f3a-border: #7b1fa2; --f3a-dark: #4a148c;
+  --f3b-bg: #e0f7fa; --f3b-border: #00838f; --f3b-dark: #006064;
+
+  --f4-bg: #ffebee; --f4-border: #b71c1c; --f4-dark: #7f0000;
+
+  --f5-bg: #fff3e0; --f5-border: #e65100; --f5-dark: #bf360c;
+
+  --f6-bg: #eceff1; --f6-border: #455a64; --f6-dark: #263238;
+
+  --f7-bg: #f1f8e9; --f7-border: #33691e; --f7-dark: #1b5e20;
+
+  --anno-width: 210px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: #2c2c2c;
+  font-family: 'Libre Baskerville', Georgia, serif;
+  padding: 48px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+}
+
+/* ═══════════════════════════════════
+   COVER / TITLE PAGE
+═══════════════════════════════════ */
+.cover {
+  width: 1060px;
+  background: #0d1117;
+  border-radius: 12px 12px 0 0;
+  padding: 48px 56px 36px;
+  color: #fff;
+  margin-bottom: 0;
+}
+.cover-tag {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: #58a6ff;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+.cover h1 {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 28px;
+  font-weight: 700;
+  color: #f0f6fc;
+  margin-bottom: 6px;
+  line-height: 1.2;
+}
+.cover-sub {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  color: #8b949e;
+  margin-bottom: 28px;
+}
+.cover-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+}
+.cover-chip {
+  background: #161b22;
+  border: 1px solid #30363d;
+  border-radius: 6px;
+  padding: 10px 8px;
+  text-align: center;
+}
+.cover-chip .chip-num {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 18px;
+  font-weight: 600;
+  display: block;
+  margin-bottom: 4px;
+}
+.cover-chip .chip-label {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 9px;
+  color: #8b949e;
+  line-height: 1.3;
+}
+.f1-chip .chip-num { color: #f9a825; }
+.f2-chip .chip-num { color: #1e88e5; }
+.f3-chip .chip-num { color: #ab47bc; }
+.f4-chip .chip-num { color: #ef5350; }
+.f5-chip .chip-num { color: #ff7043; }
+.f6-chip .chip-num { color: #78909c; }
+.f7-chip .chip-num { color: #66bb6a; }
+
+/* ═══════════════════════════════════
+   FEATURE SECTION HEADER
+═══════════════════════════════════ */
+.feature-header {
+  width: 1060px;
+  padding: 20px 56px 18px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  border-top: 1px solid #30363d;
+}
+.fh-num {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 32px;
+  font-weight: 600;
+  min-width: 52px;
+}
+.fh-info { flex: 1; }
+.fh-title {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  color: #f0f6fc;
+  margin-bottom: 3px;
+}
+.fh-doctype {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #8b949e;
+}
+.fh-badge {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 20px;
+  letter-spacing: 0.5px;
+}
+
+/* colours per feature header */
+.fh-f1 { background: #0d1117; color: #f9a825; }
+.fh-f2 { background: #0d1117; color: #1e88e5; }
+.fh-f3 { background: #0d1117; color: #ab47bc; }
+.fh-f4 { background: #0d1117; color: #ef5350; }
+.fh-f5 { background: #0d1117; color: #ff7043; }
+.fh-f6 { background: #0d1117; color: #78909c; }
+.fh-f7 { background: #0d1117; color: #66bb6a; }
+
+.badge-f1 { background: #fff9c4; color: #e65100; }
+.badge-f2 { background: #e3f2fd; color: #0d47a1; }
+.badge-f3 { background: #f3e5f5; color: #4a148c; }
+.badge-f4 { background: #ffebee; color: #7f0000; }
+.badge-f5 { background: #fff3e0; color: #bf360c; }
+.badge-f6 { background: #eceff1; color: #263238; }
+.badge-f7 { background: #f1f8e9; color: #1b5e20; }
+
+/* ═══════════════════════════════════
+   TWO-PAGE WRAPPER (side annotations)
+═══════════════════════════════════ */
+.two-page-wrap {
+  width: 1060px;
+  display: flex;
+  gap: 0;
+  background: #1c1c1c;
+  padding: 0 56px 0 56px;
+  padding-bottom: 32px;
+}
+
+/* The annotation column */
+.anno-col {
+  width: var(--anno-width);
+  flex-shrink: 0;
+  padding-top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  position: relative;
+}
+
+/* The pages column */
+.pages-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 24px 0 0 24px;
+}
+
+/* ═══════════════════════════════════
+   A4 PAGE
+═══════════════════════════════════ */
+.page {
+  width: 595px;
+  min-height: 842px;
+  background: var(--paper);
+  padding: 52px 56px 48px;
+  position: relative;
+  box-shadow: 0 2px 16px rgba(0,0,0,0.35);
+  flex-shrink: 0;
+}
+.page + .page {
+  margin-top: 2px;
+  border-top: 2px dashed #c8c8c0;
+}
+
+.page-badge {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 8px;
+  color: var(--muted);
+  letter-spacing: 1px;
+}
+
+/* ── Document title ── */
+.doc-title-block {
+  text-align: center;
+  margin-bottom: 20px;
+  padding-bottom: 14px;
+  border-bottom: 1.5px solid var(--rule);
+}
+.doc-title {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  display: inline-block;
+}
+
+/* ── Patient info block ── */
+.pt-info {
+  font-size: 11.5px;
+  line-height: 1.85;
+  color: var(--ink);
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--rule);
+}
+.pt-label { color: var(--muted); font-size: 10.5px; }
+
+/* ── Section head ── */
+.sec-head {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 18px 0 8px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--rule);
+  display: block;
+}
+
+/* ── Body text ── */
+.rec { font-size: 11.5px; line-height: 1.85; color: var(--ink); }
+.rec + .rec { margin-top: 4px; }
+
+/* Filler lines */
+.fl { height: 8px; background: #deddd8; border-radius: 2px; margin: 6px 0; }
+.fl.l { width: 95%; }
+.fl.m { width: 74%; }
+.fl.s { width: 52%; }
+.fl.xs { width: 36%; }
+
+/* ── Signature block ── */
+.sig-block {
+  margin-top: 28px;
+  padding-top: 14px;
+  border-top: 1px solid var(--rule);
+  font-size: 11.5px;
+  line-height: 1.9;
+}
+.sig-line { margin-bottom: 6px; position: relative; padding-top: 4px; }
+
+/* ── NPI tag ── */
+.npi {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 8.5px;
+  background: #fff9c4;
+  border: 1px solid #f9a825;
+  border-radius: 3px;
+  padding: 1px 5px;
+  color: #5d4037;
+  margin-left: 4px;
+  font-weight: 600;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+/* ═══════════════════════════════════
+   HIGHLIGHT STYLES
+═══════════════════════════════════ */
+
+/* F1 – Provider valid */
+.hl-prov {
+  background: var(--f1-bg);
+  border-bottom: 2px solid var(--f1-border);
+  padding: 1px 3px; border-radius: 2px;
+}
+/* F1 – Provider invalid */
+.hl-prov-bad {
+  background: var(--f1-invalid-bg);
+  border-bottom: 2px solid var(--f1-invalid-border);
+  padding: 1px 3px; border-radius: 2px;
+  color: #c62828;
+}
+/* F2 – Title */
+.hl-title {
+  background: var(--f2-bg);
+  border-bottom: 2.5px solid var(--f2-border);
+  padding: 2px 8px; border-radius: 3px;
+}
+/* F3 – Combo A */
+.hl-c-a {
+  background: var(--f3a-bg);
+  border-bottom: 2.5px solid var(--f3a-border);
+  padding: 1px 3px; border-radius: 2px;
+}
+/* F3 – Combo B */
+.hl-c-b {
+  background: var(--f3b-bg);
+  border-bottom: 2.5px solid var(--f3b-border);
+  padding: 1px 3px; border-radius: 2px;
+}
+/* F4 – Acute blocked */
+.hl-acute {
+  background: var(--f4-bg);
+  border-bottom: 2px solid var(--f4-border);
+  padding: 1px 3px; border-radius: 2px;
+  text-decoration: line-through;
+  text-decoration-color: var(--f4-border);
+  color: #b71c1c;
+}
+/* F5 – Duplicate blocked */
+.hl-dup {
+  background: var(--f5-bg);
+  border-bottom: 2px solid var(--f5-border);
+  padding: 1px 3px; border-radius: 2px;
+  text-decoration: line-through;
+  text-decoration-color: var(--f5-border);
+  color: #e65100;
+}
+/* F6 – Negated */
+.hl-neg {
+  background: var(--f6-bg);
+  border-bottom: 2px dashed var(--f6-border);
+  padding: 1px 3px; border-radius: 2px;
+  color: #78909c;
+}
+/* F7 – Section high weight */
+.hl-sec-hi {
+  background: var(--f7-bg);
+  border-left: 3px solid var(--f7-border);
+  border-bottom: 1.5px solid var(--f7-border);
+  padding: 1px 3px 1px 6px;
+  border-radius: 0 2px 2px 0;
+}
+/* F7 – Section low weight */
+.hl-sec-lo {
+  background: #fafafa;
+  border-left: 3px solid #bdbdbd;
+  border-bottom: 1px solid #bdbdbd;
+  padding: 1px 3px 1px 6px;
+  border-radius: 0 2px 2px 0;
+  color: #888;
+}
+
+/* ═══════════════════════════════════
+   SECTION WEIGHT BADGE (F7)
+═══════════════════════════════════ */
+.sec-weight {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 7.5px;
+  font-weight: 600;
+  padding: 1px 5px;
+  border-radius: 2px;
+  margin-left: 6px;
+  vertical-align: middle;
+  letter-spacing: 0.5px;
+}
+.sw-high { background: #c8e6c9; color: #1b5e20; }
+.sw-med  { background: #fff9c4; color: #e65100; }
+.sw-low  { background: #eceff1; color: #546e7a; }
+
+/* ═══════════════════════════════════
+   ANNOTATION CALLOUT BOXES
+═══════════════════════════════════ */
+.callout {
+  position: relative;
+  background: #0d1117;
+  border: 1px solid #30363d;
+  border-radius: 6px;
+  padding: 10px 12px;
+  margin-bottom: 14px;
+}
+.callout::after {
+  content: '';
+  position: absolute;
+  right: -10px;
+  top: 16px;
+  border: 5px solid transparent;
+  border-left-color: #30363d;
+}
+.callout-tag {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 5px;
+  display: block;
+}
+.callout-text {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 10px;
+  color: #8b949e;
+  line-height: 1.5;
+}
+.callout-text strong { color: #e6edf3; font-weight: 600; }
+
+/* connector line stub from callout */
+.connector {
+  width: 10px;
+  height: 1px;
+  background: #30363d;
+  position: absolute;
+  right: -10px;
+  top: 22px;
+}
+
+/* colours per feature callout tag */
+.ct-f1 { color: #f9a825; }
+.ct-f2 { color: #1e88e5; }
+.ct-f3 { color: #ab47bc; }
+.ct-f4 { color: #ef5350; }
+.ct-f5 { color: #ff7043; }
+.ct-f6 { color: #78909c; }
+.ct-f7 { color: #66bb6a; }
+
+/* ═══════════════════════════════════
+   FOOTER BAR
+═══════════════════════════════════ */
+.footer-bar {
+  width: 1060px;
+  background: #0d1117;
+  border-top: 1px solid #30363d;
+  padding: 12px 56px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px;
+  color: #484f58;
+  letter-spacing: 0.5px;
+  border-radius: 0 0 12px 12px;
+  display: flex;
+  justify-content: space-between;
+}
+
+/* spacer between feature sections */
+.feature-divider {
+  width: 1060px;
+  height: 1px;
+  background: #30363d;
+}
+
+/* invalid warning inline */
+.warn-inline {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 9.5px;
+  color: #c62828;
+  font-weight: 600;
+  margin-left: 6px;
+}
+
+/* page continuation note */
+.cont-note {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 8px;
+  color: var(--muted);
+  letter-spacing: 1px;
+  text-align: center;
+  padding: 5px 0;
+  background: #f0efea;
+  border-top: 1px dashed #ccc;
+  border-bottom: 1px dashed #ccc;
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════
+     COVER
+══════════════════════════════════════════ -->
+<div class="cover">
+  <div class="cover-tag">NLP Improvement Proposal · Jaysinh Dabhi, QA Analyst</div>
+  <h1>NLP Enhancement:<br>7 Feature Demonstrations</h1>
+  <div class="cover-sub">Each feature shown across a 2-page medical record with side annotations · 7 document types</div>
+  <div class="cover-grid">
+    <div class="cover-chip f1-chip">
+      <span class="chip-num">F1</span>
+      <span class="chip-label">Provider Info Highlight</span>
+    </div>
+    <div class="cover-chip f2-chip">
+      <span class="chip-num">F2</span>
+      <span class="chip-label">Title-Based Encounter</span>
+    </div>
+    <div class="cover-chip f3-chip">
+      <span class="chip-num">F3</span>
+      <span class="chip-label">Combo Code Color Match</span>
+    </div>
+    <div class="cover-chip f4-chip">
+      <span class="chip-num">F4</span>
+      <span class="chip-label">Acute Code Blocked</span>
+    </div>
+    <div class="cover-chip f5-chip">
+      <span class="chip-num">F5</span>
+      <span class="chip-label">Duplicate Code Blocked</span>
+    </div>
+    <div class="cover-chip f6-chip">
+      <span class="chip-num">F6</span>
+      <span class="chip-label">Negated Condition</span>
+    </div>
+    <div class="cover-chip f7-chip">
+      <span class="chip-num">F7</span>
+      <span class="chip-label">Section Awareness</span>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     F1 — PROVIDER HIGHLIGHT · PROGRESS NOTE
+══════════════════════════════════════════ -->
+<div class="feature-divider"></div>
+<div class="feature-header fh-f1">
+  <div class="fh-num" style="color:#f9a825">F1</div>
+  <div class="fh-info">
+    <div class="fh-title">Provider Information Highlight</div>
+    <div class="fh-doctype">Document Type: Progress Note</div>
+  </div>
+  <div class="fh-badge badge-f1">Provider Auto-Detection</div>
+</div>
+
+<div class="two-page-wrap">
+  <!-- Annotations -->
+  <div class="anno-col">
+    <div class="callout">
+      <span class="callout-tag ct-f1">◆ F1 — Valid Provider</span>
+      <div class="callout-text">NLP detects <strong>MD / DO credentials</strong> near the signature line and auto-highlights in <strong style="color:#f9a825">yellow</strong>. NPI number is auto-attached from the provider registry.</div>
+    </div>
+    <div class="callout">
+      <span class="callout-tag ct-f1">◆ F1 — Invalid Provider</span>
+      <div class="callout-text"><strong>RN credential</strong> detected as rendering provider — flagged in <strong style="color:#c62828">red</strong>. System blocks submission until a valid MD/DO provider is confirmed.</div>
+    </div>
+    <div class="callout">
+      <span class="callout-tag ct-f1">◆ F1 — NPI Auto-Tag</span>
+      <div class="callout-text">Once a valid provider is detected, the <strong>NPI number</strong> is automatically appended — eliminating manual lookup time per record.</div>
+    </div>
+    <div class="callout" style="margin-top:420px;">
+      <span class="callout-tag ct-f1">◆ F1 — Page 2 Continues</span>
+      <div class="callout-text">Second signature block on continuation page is also scanned. <strong>Both valid and invalid providers</strong> flagged consistently across all pages.</div>
+    </div>
+  </div>
+
+  <!-- Pages -->
+  <div class="pages-col">
+    <!-- Page 1 -->
+    <div class="page">
+      <div class="page-badge">F1 · Page 1 of 2</div>
+      <div class="doc-title-block">
+        <div class="doc-title">Progress Note</div>
+      </div>
+      <div class="pt-info">
+        <div><span class="pt-label">Patient: </span><strong>Marcus Rivera</strong> &nbsp;|&nbsp; <span class="pt-label">DOS: </span>09/12/24</div>
+        <div><span class="pt-label">DOB: </span>06/18/1965 &nbsp;|&nbsp; <span class="pt-label">Age: </span>59 &nbsp;|&nbsp; <span class="pt-label">Gender: </span>Male</div>
+        <div class="sig-line" style="margin-top:4px;">
+          <span class="pt-label">Rendering Provider: </span>
+          <span class="hl-prov">Dr. Priya Nair, MD</span>
+          <span class="npi">NPI: 1023847560</span>
+        </div>
+        <div><span class="pt-label">Facility: </span>Sunrise Family Health Clinic, Phoenix AZ</div>
+      </div>
+
+      <span class="sec-head">Subjective</span>
+      <div class="rec">Patient presents with a 2-week history of increased thirst and fatigue. Reports poor dietary compliance over the past month. Denies any recent infections or falls.</div>
+      <div class="fl l"></div><div class="fl m"></div><div class="fl l"></div><div class="fl s"></div>
+
+      <span class="sec-head">Objective</span>
+      <div class="rec">BP: 142/90 mmHg. HR: 78 bpm. Weight: 198 lbs. BMI: 30.2. HbA1c: 9.1%. FBS: 228 mg/dL.</div>
+      <div class="fl l"></div><div class="fl m"></div><div class="fl l"></div><div class="fl m"></div><div class="fl s"></div>
+
+      <span class="sec-head">Assessment</span>
+      <div class="rec">1. Type 2 Diabetes Mellitus, uncontrolled. 2. Hypertension, Stage 1.</div>
+      <div class="fl m"></div><div class="fl s"></div>
+
+      <span class="sec-head">Plan</span>
+      <div class="rec">Increase Metformin to 1000mg BID. Add Lisinopril 10mg daily. Dietary counseling referral placed. Follow up in 6 weeks.</div>
+      <div class="fl l"></div><div class="fl m"></div><div class="fl s"></div>
+
+      <div class="sig-block">
+        <div class="sig-line">
+          <span>Electronically Signed: </span>
+          <span class="hl-prov">Dr. Priya Nair, MD &nbsp; 09/12/24</span>
+          <span class="npi">NPI: 1023847560</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Page 2 -->
+    <div class="page">
+      <div class="page-badge">F1 · Page 2 of 2</div>
+      <div class="cont-note">Progress Note — Continuation · Patient: Marcus Rivera · DOS: 09/12/24</div>
+
+      <span class="sec-head" style="margin-top:18px;">Additional Notes</span>
+      <div class="fl l"></div><div class="fl m"></div><div class="fl l"></div><div class="fl m"></div>
+      <div class="fl l"></div><div class="fl s"></div><div class="fl l"></div><div class="fl m"></div>
+      <div class="fl l"></div><div class="fl m"></div><div class="fl l"></div><div class="fl s"></div>
+      <div class="fl l"></div><div class="fl m"></div><div class="fl l"></div><div class="fl m"></div>
+      <div class="fl l"></div><div class="fl s"></div><div class="fl l"></div><div class="fl m"></div>
+      <div class="fl l"></div><div class="fl m"></div><div class="fl s"></div>
+
+      <div class="sig-block">
+        <div style="margin-bottom: 10px; font-size: 11px; color: var(--muted);">Co-signatures on continuation page:</div>
+        <!-- Valid co-signer -->
+        <div class="sig-line">
+          <span>Co-signed: </span>
+          <span class="hl-prov">Dr. Samuel Chen, DO &nbsp; 09/12/24</span>
+          <span class="npi">NPI: 1987654320</span>
+        </div>
+        <!-- Invalid co-signer -->
+        <div class="sig-line" style="margin-top:10px;">
+          <span>Co-signed: </span>
+          <span class="hl-prov-bad">Janet Moss, RN &nbsp; 09/12/24</span>
+          <span class="warn-inline">⚠ Invalid — RN not accepted as rendering provider</span>
+        </div>
+        <div style="margin-top:16px; padding: 10px 12px; background:#fff8f8; border:1px solid #ffcdd2; border-radius:4px; font-family:'DM Sans',sans-serif; font-size:10px; color:#b71c1c;">
+          <strong>NLP Alert:</strong> Credential mismatch detected on Page 2. RN co-signature flagged. Reviewer must confirm valid MD/DO rendering provider before record submission.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     F2 — TITLE-BASED ENCOUNTER · ER NOTE
+══════════════════════════════════════════ -->
+<div class="feature-divider"></div>
+<div class="feature-header fh-f2">
+  <div class="fh-num" style="color:#1e88e5">F2</div>
+  <div class="fh-info">
+    <div class="fh-title">Title-Based Encounter Type Detection</div>
+    <div class="fh-doctype">Document Type: Emergency Room Note</div>
+  </div>
+  <div class="fh-badge badge-f2">Encounter Auto-Classification</div>
+</div>
+
+<div class="two-page-wrap">
+  <div class="anno-col">
+    <div class="callout">
+      <span class="callout-tag ct-f2">◆ F2 — Title Scan</span>
+      <div class="callout-text">NLP reads the <strong>document title first</strong> — before scanning any clinical content. Title "Emergency Room" sets the encounter context to <strong style="color:#1e88e5">Inpatient/ED</strong>.</div>
+    </div>
+    <div class="callout">
+      <span class="callout-tag ct-f2">◆ F2 — Rule Set Applied</span>
+      <div class="callout-text">Once encounter type is detected, the correct <strong>ICD-10 rule set</strong> is loaded automatically. ED rules differ from outpatient progress note rules.</div>
+    </div>
+    <div class="callout">
+      <span class="callout-tag ct-f2">◆ F2 — Logic Locked</span>
+      <div class="callout-text">All downstream NLP highlights on this record will follow <strong>ED-specific coding guidelines</strong> — not the universal default logic.</div>
+    </div>
+    <div class="callout" style="margin-top:380px;">
+      <span class="callout-tag ct-f2">◆ F2 — Page 2 Inherits</span>
+      <div class="callout-text">Encounter type detected on Page 1 title <strong>carries over to all continuation pages</strong> — no re-detection needed.</div>
+    </div>
+  </div>
+
+  <div class="pages-col">
+    <div class="page">
+      <div class="page-badge">F2 · Page 1 of 2</div>
+      <div class="doc-title-block">
+        <div class="doc-title"><span class="hl-title">Emergency Room Note</span></div>
+        <div style="font-family:'IBM Plex Mono',monospace; font-size:8.5px; color:#1565c0; margin-top:6px; letter-spacing:1px;">▶ ENCOUNTER TYPE DETECTED: EMERGENCY / INPATIENT-EQUIVALENT · ED RULE SET LOADED</div>
+      </div>
+      <div class="pt-info">
+        <div><span class="pt-label">Patient: </span><strong>Amelia Foster</strong> &nbsp;|&nbsp; <span class="pt-label">DOS: </span>11/03/24</div>
+        <div><span class="pt-label">DOB: </span>09/22/1980 &nbsp;|&nbsp; <span class="pt-label">Age: </span>44 &nbsp;|&nbsp; <span class="pt-label">Gender: </span>Female</div>
+        <div><span class="pt-label">Provider: </span>Dr. Kevin Walsh, MD &nbsp;|&nbsp; <span class="pt-label">Arrival: </span>14:32 &nbsp;|&nbsp; <span class="pt-label">Disposition: </span>Discharged</div>
+      </div>
+      <span class="sec-head">Chief Complaint</span>
+      <div class="rec">Patient presents with sudden onset chest pain radiating to left arm, onset 2 hours prior. Associated diaphoresis and mild shortness of breath.</div>
+      <div class="fl l"></div><div class="fl m"></div>
+
+      <span class="sec-head">History of Present Illness</span>
+      <div class="fl l"></div><div class="fl m"></div><div class="fl l"></div><div class="fl s"></div><div class="fl l"></div><div class="fl m"></div>
+
+      <span class="sec-head">Physical Exam</span>
+      <div class="rec">BP: 158/96. HR: 102. RR: 18. SpO₂: 96%. Mild diaphoresis. Heart: tachycardic, no murmur. Lungs: clear bilaterally.</div>
+      <div class="fl l"></div><div class="fl m"></div><div class="fl l"></div>
+
+      <span class="sec-head">ED Assessment &amp; Plan</span>
+      <div class="rec">Chest pain, rule out ACS. ECG performed — normal sinus rhythm. Troponin x2 negative. Patient stabilised and discharged with cardiology follow-up.</div>
+      <div class="fl l"></div><div class="fl m"></div><div class="fl s"></div>
+
+      <div class="sig-block">
+        <div class="sig-line">Electronically Signed: Dr. Kevin Walsh, MD &nbsp; 11/03/24 &nbsp; 17:45</div>
+      </div>
+    </div>
+
+    <div class="page">
+      <div class="page-badge">F2 · Page 2 of 2</div>
+      <div class="cont-note">Emergency Room Note — Continuation · Patient: Amelia Foster · DOS: 11/03/24</div>
+      <div style="margin-top:14px; padding:10px 12px; background:#e3f2fd; border:1px solid #90caf9; border-radius:4px; font-family:'DM Sans',sans-serif; font-size:10px; color:#0d47a1; margin-bottom:16px;">
+        <strong>Active Encounter Context:</strong> Emergency Room · All NLP highlights on this page follow ED-specific ICD-10 coding rules inherited from Page 1 title detection.
+      </div>
+      <span class="sec-head">Nursing Notes</span>
+      <div class="fl l"></div><div class="fl m"></div><div class="fl l"></div><div class="fl m"></div><div class="fl s"></div>
+      <div class="fl l"></div><div class="fl m"></div><div class="fl l"></div>
+
+      <span class="sec-head">Medication Administration Record</span>
+      <div class="fl l"></div><div class="fl m"></div><div class="fl l"></div><div class="fl m"></div>
+      <div class="fl l"></div><div class="fl s"></div><div class="fl l"></div><div class="fl m"></div>
+      <div class="fl l"></div><div class="fl m"></div><div class="fl l"></div>
+
+      <span class="sec-head">Discharge Instructions</span>
+      <div class="fl l"></div><div class="fl m"></div><div class="fl s"></div><div class="fl l"></div><div class="fl m"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     F3 — COMBO CODE COLOR MATCH · PROGRESS NOTE
+══════════════════════════════════════════ -->
+<div class="feature-divider"></div>
+<div class="feature-header fh-f3">
+  <div class="fh-num" style="color:#ab47bc">F3</div>
+  <div class="fh-info">
+    <div class="fh-title">Color Matching for Combination Codes</div>
+    <div class="fh-doctype">Document Type: Progress Note</div>
+  </div>
+  <div class="fh-badge badge-f3">Combo Code Pairing</div>
+</div>
+
+<div class="two-page-wrap">
+  <div class="anno-col">
+    <div class="callout">
+      <span class="callout-tag ct-f3">◆ F3 — Combo Pair A</span>
+      <div class="callout-text"><strong style="color:#7b1fa2">Purple highlight</strong> = Condition 1 of a combination code. Here: <strong>Type 2 Diabetes Mellitus</strong>. Alone it maps to E11.</div>
+    </div>
+    <div class="callout">
+      <span class="callout-tag ct-f3">◆ F3 — Combo Pair B</span>
+      <div class="callout-text"><strong style="color:#00838f">Teal highlight</strong> = Condition 2 of the same pair. Here: <strong>Chronic Kidney Disease Stage 3</strong>. Together with purple → maps to <strong>E11.65</strong>.</div>
+    </div>
+    <div class="callout">
+      <span class="callout-tag ct-f3">◆ F3 — Visual Logic</span>
+      <div class="callout-text">Matching colors tell the reviewer these two conditions <strong>must be coded together</strong> as one combination code — not separately.</div>
+    </div>
+    <div class="callout" style="margin-top:340px;">
+      <span class="callout-tag ct-f3">◆ F3 — Page 2 Pair</span>
+      <div class="callout-text">Second combo pair on page 2: <strong>Hypertension + CKD</strong> maps to <strong>I12.9</strong>. Both highlighted with a new color pair to visually separate from the first combo.</div>
+    </div>
+  </div>
+
+  <div class="pages-col">
+    <div class="page">
+      <div class="page-badge">F3 · Page 1 of 2</div>
+      <div class="doc-title-block"><div class="doc-title">Progress Note</div></div>
+      <div class="pt-info">
+        <div><span class="pt-label">Patient: </span><strong>Dorothy Hwang</strong> &nbsp;|&nbsp; <span class="pt-label">DOS: </span>02/14/25</div>
+        <div><span class="pt-label">DOB: </span>12/05/1955 &nbsp;|&nbsp; <span class="pt-label">Age: </span>69 &nbsp;|&nbsp; <span class="pt-label">Gender: </span>Female</div>
+        <div><span class="pt-label">Provider: </span>Dr. Anand Sharma, MD &nbsp;|&nbsp; <span class="pt-label">Facility: </span>Westbrook Internal Medicine</div>
+      </div>
+      <span class="sec-head">Subjective</span>
+      <div class="rec">Patient reports worsening ankle swelling over 3 weeks. Known history of diabetes with recent labs showing declining kidney function.</div>
+      <div class="fl l"></div><div class="fl m"></div>
+
+      <span class="sec-head">Objective</span>
+      <div class="rec">Labs: HbA1c 8.4%, eGFR 42 mL/min (Stage 3 CKD), Creatinine 1.8 mg/dL. BP: 148/94. Pedal edema 2+.</div>
+      <div class="fl l"></div><div class="fl m"></div><div class="fl l"></div>
+
+      <span class="sec-head">Assessment</span>
+      <div class="rec">
+        1. <span class="hl-c-a">Type 2 Diabetes Mellitus</span> with <span class="hl-c-b">Chronic Kidney Disease, Stage 3</span>
+        &nbsp;<span style="font-family:'IBM Plex Mono',monospace;font-size:8.5px;background:#f3e5f5;border:1px solid #ce93d8;padding:1px 5px;border-radius:3px;color:#4a148c;">→ COMBO: E11.65</span>
+      </div>
+      <div class="rec" style="margin-top:8px;">2. Essential Hypertension — chronic, well-controlled.</div>
+      <div class="fl m"></div><div class="fl s"></div>
+
+      <span class="sec-head">Plan</span>
+      <div class="rec">Nephrology referral placed. Continue Metformin with dose adjustment. Renal diet counseling. Repeat labs in 8 weeks.</div>
+      <div class="fl l"></div><div class="fl m"></div><div class="fl s"></div>
+
+      <div class="sig-block">
+        <div class="sig-line">Electronically Signed: Dr. Anand Sharma, MD &nbsp; 02/14/25</div>
+      </div>
+    </div>
+
+    <div class="page">
+      <div class="page-badge">F3 · Page 2 of 2</div>
+      <div class="cont-note">Progress Note — Continuation · Patient: Dorothy Hwang · DOS: 02/14/25</div>
+      <span class="sec-head" style="margin-top:18px;">Additional Assessment Notes</span>
+      <div class="rec" style="margin-top:8px;">
+        3. <span class="hl-c-a" style="background:#fce4ec; border-bottom-color:#c2185b;">Hypertensive Heart Disease</span> with <span class="hl-c-b" style="background:#e8f5e9; border-bottom-color:#388e3c;">Chronic Kidney Disease, Stage 3</span>
+        &nbsp;<span style="font-family:'IBM Plex Mono',monospace;font-size:8.5px;background:#fce4ec;border:1px solid #f48fb1;padding:1px 5px;border-radius:3px;color:#880e4f;">→ COMBO: I12.9</span>
+      </div>
+      <div class="fl l"></div><div class="fl m"></div><div class="fl l"></div><div class="fl m"></div>
+      <div class="fl l"></div><div class="fl s"></div><div class="fl l"></div>
+      <div class="fl m"></div><div class="fl l"></div><div class="fl m"></div>
+      <div class="fl l"></div><div class="fl s"></div>
+      <div style="margin-top:16px; padding:10px 12px; background:#f3e5f5; border:1px solid #ce93d8; border-radius:4px; font-family:'DM Sans',sans-serif; font-size:10px; color:#4a148c;">
+        <strong>NLP Combo Logic:</strong> Two combination code pairs detected across this record. Each pair uses distinct color sets to prevent cross-pairing errors. Reviewer confirms pairs before submission.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     F4 — ACUTE CODE BLOCKED · ER NOTE
+══════════════════════════════════════════ -->
+<div class="feature-divider"></div>
+<div class="feature-header fh-f4">
+  <div class="fh-num" style="color:#ef5350">F4</div>
+  <div class="fh-info">
+    <div class="fh-title">Disable Acute Condition Codes from Outpatient Records</div>
+    <div class="fh-doctype">Document Type: Emergency Room Note</div>
+  </div>
+  <div class="fh-badge badge-f4">Software-Level Block</div>
+</div>
+
+<div class="two-page-wrap">
+  <div class="anno-col">
+    <div class="callout">
+      <span class="callout-tag ct-f4">◆ F4 — Rule Triggered</span>
+      <div class="callout-text">ER Note detected as <strong>outpatient-equivalent encounter</strong>. Acute inpatient-only codes are automatically <strong style="color:#ef5350">blocked at software level</strong>.</div>
+    </div>
+    <div class="callout">
+      <span class="callout-tag ct-f4">◆ F4 — Visual Signal</span>
+      <div class="callout-text">Blocked acute terms shown in <strong style="color:#b71c1c">red with strikethrough</strong>. Reviewer can see the term was detected but understands it <strong>cannot be coded</strong> in this context.</div>
+    </div>
+    <div class="callout">
+      <span class="callout-tag ct-f4">◆ F4 — Why It Matters</span>
+      <div class="callout-text">Acute MI, Acute Respiratory Failure, and similar codes are <strong>inpatient-only</strong> under outpatient ICD-10 guidelines. Coding them in ER outpatient records creates billing errors.</div>
+    </div>
+    <div class="callout" style="margin-top:340px;">
+      <span class="callout-tag ct-f4">◆ F4 — Page 2 Block</span>
+      <div class="callout-text">Blocking rule <strong>persists on all pages</strong> of the record. Any acute code mentioned in nursing notes or addenda is also suppressed.</div>
+    </div>
+  </div>
+
+  <div class="pages-col">
+    <div class="page">
+      <div class="page-badge">F4 · Page 1 of 2</div>
+      <div class="doc-title-block">
+        <div class="doc-title">Emergency Room Note</div>
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:8.5px;color:#b71c1c;margin-top:5px;letter-spacing:1px;">▶ OUTPATIENT ENCOUNTER — ACUTE INPATIENT CODES BLOCKED</div>
+      </div>
+      <div class="pt-info">
+        <div><span class="pt-label">Patient: </span><strong>Harold Osei</strong> &nbsp;|&nbsp; <span class="pt-label">DOS: </span>05/22/24</div>
+        <div><span class="pt-label">DOB: </span>03/11/1949 &nbsp;|&nbsp; <span class="pt-label">Age: </span>75 &nbsp;|&nbsp; <span class="pt-label">Gender: </span>Male</div>
+        <div><span class="pt-label">Provider: </span>Dr. Lisa Fernandez, MD &nbsp;|&nbsp; <span class="pt-label">Disposition: </span>Discharged Home</div>
+      </div>
+      <span class="sec-head">Chief Complaint</span>
+      <div class="rec">Shortness of breath and productive cough for 4 days. Fever up to 101.2°F at home.</div>
+
+      <span class="sec-head">Assessment</span>
+      <div class="rec">1. Community-acquired pneumonia, confirmed on CXR.</div>
+      <div class="rec" style="margin-top:6px;">
+        2. <span class="hl-acute">Acute Respiratory Failure</span>
+        &nbsp;<span style="font-family:'IBM Plex Mono',monospace;font-size:8px;background:#ffebee;border:1px solid #ef9a9a;padding:1px 5px;border-radius:3px;color:#b71c1c;">BLOCKED · Inpatient-only code · Outpatient rule active</span>
+      </div>
+      <div class="rec" style="margin-top:6px;">
+        3. <span class="hl-acute">Acute MI, unspecified</span>
+        &nbsp;<span style="font-family:'IBM Plex Mono',monospace;font-size:8px;background:#ffebee;border:1px solid #ef9a9a;padding:1px 5px;border-radius:3px;color:#b71c1c;">BLOCKED · Inpatient-only code</span>
+      </div>
+      <div class="rec" style="margin-top:6px;">4. Type 2 Diabetes Mellitus — chronic, stable. Codeable.</div>
+      <div class="fl m"></div>
+
+      <span class="sec-head">Plan</span>
+      <div class="rec">Prescribed Azithromycin 500mg for 5 days. Albuterol inhaler. Return precautions discussed. Follow up with PCP in 3 days.</div>
+      <div class="fl l"></div><div class="fl m"></div>
+
+      <div class="sig-block">
+        <div class="sig-line">Electronically Signed: Dr. Lisa Fernandez, MD &nbsp; 05/22/24</div>
+      </div>
+    </div>
+
+    <div class="page">
+      <div class="page-badge">F4 · Page 2 of 2</div>
+      <div class="cont-note">Emergency Room Note — Continuation · Patient: Harold Osei · DOS: 05/22/24</div>
+      <div style="margin-top:14px;padding:10px 12px;background:#ffebee;border:1px solid #ef9a9a;border-radius:4px;font-family:'DM Sans',sans-serif;font-size:10px;color:#b71c1c;margin-bottom:16px;">
+        <strong>Active Block:</strong> Outpatient encounter rule is active. Any acute condition codes identified on this page are automatically suppressed and cannot be selected.
+      </div>
+      <span class="sec-head">Nursing Notes</span>
+      <div class="fl l"></div><div class="fl m"></div><div class="fl l"></div>
+      <div class="rec" style="margin-top:6px;">Nurse notes patient reported brief episode of <span class="hl-acute">acute chest tightness</span> during triage.
+        &nbsp;<span style="font-family:'IBM Plex Mono',monospace;font-size:8px;background:#ffebee;border:1px solid #ef9a9a;padding:1px 4px;border-radius:3px;color:#b71c1c;">BLOCKED</span>
+      </div>
+      <div class="fl l"></div><div class="fl m"></div><div class="fl l"></div><div class="fl m"></div>
+      <div class="fl l"></div><div class="fl s"></div><div class="fl l"></div><div class="fl m"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     F5 — DUPLICATE CODE BLOCKED · DISCHARGE SUMMARY
+══════════════════════════════════════════ -->
+<div class="feature-divider"></div>
+<div class="feature-header fh-f5">
+  <div class="fh-num" style="color:#ff7043">F5</div>
+  <div class="fh-info">
+    <div class="fh-title">Prevent Duplicate Combination and Normal Codes</div>
+    <div class="fh-doctype">Document Type: Discharge Summary</div>
+  </div>
+  <div class="fh-badge badge-f5">Software-Level Block</div>
+</div>
+
+<div class="two-page-wrap">
+  <div class="anno-col">
+    <div class="callout">
+      <span class="callout-tag ct-f5">◆ F5 — Combo Active</span>
+      <div class="callout-text">Combination code <strong>E11.65</strong> (T2DM + CKD Stage 3) is already captured. This covers both conditions under a single code.</div>
+    </div>
+    <div class="callout">
+      <span class="callout-tag ct-f5">◆ F5 — Duplicate Blocked</span>
+      <div class="callout-text">When NLP encounters <strong>CKD Stage 3</strong> mentioned separately later in the record, it detects it is already included in E11.65 and <strong style="color:#e65100">blocks the individual code</strong>.</div>
+    </div>
+    <div class="callout">
+      <span class="callout-tag ct-f5">◆ F5 — Why It Matters</span>
+      <div class="callout-text">Coding the same condition twice — once in a combo and once individually — creates <strong>duplicate billing errors</strong> and RAF score inflation in risk adjustment.</div>
+    </div>
+    <div class="callout" style="margin-top:340px;">
+      <span class="callout-tag ct-f5">◆ F5 — Page 2 Persistence</span>
+      <div class="callout-text">Duplicate block <strong>carries across all pages</strong>. If CKD is mentioned again in the discharge instructions, it remains blocked.</div>
+    </div>
+  </div>
+
+  <div class="pages-col">
+    <div class="page">
+      <div class="page-badge">F5 · Page 1 of 2</div>
+      <div class="doc-title-block"><div class="doc-title">Discharge Summary</div></div>
+      <div class="pt-info">
+        <div><span class="pt-label">Patient: </span><strong>Robert Kimani</strong> &nbsp;|&nbsp; <span class="pt-label">Admit: </span>08/05/24 &nbsp;|&nbsp; <span class="pt-label">Discharge: </span>08/09/24</div>
+        <div><span class="pt-label">DOB: </span>07/30/1962 &nbsp;|&nbsp; <span class="pt-label">Age: </span>62 &nbsp;|&nbsp; <span class="pt-label">Gender: </span>Male</div>
+        <div><span class="pt-label">Attending: </span>Dr. Nadia Patel, MD &nbsp;|&nbsp; <span class="pt-label">Facility: </span>Oakridge General Hospital</div>
+      </div>
+      <span class="sec-head">Reason for Admission</span>
+      <div class="rec">Admitted for management of poorly controlled diabetes with evidence of worsening renal function.</div>
+
+      <span class="sec-head">Hospital Course</span>
+      <div class="fl l"></div><div class="fl m"></div><div class="fl l"></div><div class="fl m"></div>
+      <div class="rec">Labs on admission: HbA1c 10.2%, eGFR 38 (CKD Stage 3), Creatinine 2.1.</div>
+      <div class="fl l"></div><div class="fl m"></div>
+
+      <span class="sec-head">Discharge Diagnoses</span>
+      <div class="rec">
+        1. <span class="hl-c-a">Type 2 Diabetes Mellitus</span> with <span class="hl-c-b">Chronic Kidney Disease, Stage 3</span>
+        &nbsp;<span style="font-family:'IBM Plex Mono',monospace;font-size:8.5px;background:#f3e5f5;border:1px solid #ce93d8;padding:1px 5px;border-radius:3px;color:#4a148c;">COMBO: E11.65 · ACTIVE</span>
+      </div>
+      <div class="rec" style="margin-top:8px;">
+        2. <span class="hl-dup">Chronic Kidney Disease, Stage 3</span>
+        &nbsp;<span style="font-family:'IBM Plex Mono',monospace;font-size:8px;background:#fff3e0;border:1px solid #ffb74d;padding:1px 5px;border-radius:3px;color:#e65100;">BLOCKED · Already in E11.65</span>
+      </div>
+      <div class="rec" style="margin-top:8px;">3. Essential Hypertension — chronic. Codeable individually.</div>
+      <div class="fl m"></div>
+
+      <div class="sig-block">
+        <div class="sig-line">Electronically Signed: Dr. Nadia Patel, MD &nbsp; 08/09/24</div>
+      </div>
+    </div>
+
+    <div class="page">
+      <div class="page-badge">F5 · Page 2 of 2</div>
+      <div class="cont-note">Discharge Summary — Continuation · Patient: Robert Kimani · Discharge: 08/09/24</div>
+      <div style="margin-top:14px;padding:10px 12px;background:#fff3e0;border:1px solid #ffcc80;border-radius:4px;font-family:'DM Sans',sans-serif;font-size:10px;color:#e65100;margin-bottom:16px;">
+        <strong>Active Duplicate Block:</strong> E11.65 combo code is active. Any individual mention of CKD Stage 3 or T2DM is blocked from being coded separately.
+      </div>
+      <span class="sec-head">Discharge Instructions</span>
+      <div class="fl l"></div><div class="fl m"></div>
+      <div class="rec">Patient instructed to follow up with nephrology for ongoing management of <span class="hl-dup">chronic kidney disease</span>
+        &nbsp;<span style="font-family:'IBM Plex Mono',monospace;font-size:8px;background:#fff3e0;border:1px solid #ffb74d;padding:1px 4px;border-radius:3px;color:#e65100;">BLOCKED</span>
+      </div>
+      <div class="fl l"></div><div class="fl m"></div><div class="fl l"></div><div class="fl s"></div>
+      <div class="fl l"></div><div class="fl m"></div><div class="fl l"></div><div class="fl m"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     F6 — NEGATED CONDITION · H&P NOTE
+══════════════════════════════════════════ -->
+<div class="feature-divider"></div>
+<div class="feature-header fh-f6">
+  <div class="fh-num" style="color:#78909c">F6</div>
+  <div class="fh-info">
+    <div class="fh-title">Prevent Incorrect Code Selection from Negated Conditions</div>
+    <div class="fh-doctype">Document Type: H&amp;P Note</div>
+  </div>
+  <div class="fh-badge badge-f6">Negation Detection</div>
+</div>
+
+<div class="two-page-wrap">
+  <div class="anno-col">
+    <div class="callout">
+      <span class="callout-tag ct-f6">◆ F6 — Negation Word</span>
+      <div class="callout-text">NLP scans for a curated list of <strong>negation words</strong> — "denied", "no history of", "ruled out", "negative for", "absent". These are maintained manually by QA team.</div>
+    </div>
+    <div class="callout">
+      <span class="callout-tag ct-f6">◆ F6 — Visual Signal</span>
+      <div class="callout-text">Negated conditions shown in <strong style="color:#546e7a">grey with dashed underline</strong>. They are detected but <strong>suppressed from coding</strong> — reviewer sees them but cannot select them.</div>
+    </div>
+    <div class="callout">
+      <span class="callout-tag ct-f6">◆ F6 — Why It Matters</span>
+      <div class="callout-text">H&amp;P Notes contain heavy <strong>"no history of"</strong> language in the Past Medical History section. Without negation detection, these are frequently miscoded as active conditions.</div>
+    </div>
+    <div class="callout" style="margin-top:340px;">
+      <span class="callout-tag ct-f6">◆ F6 — Page 2 Same Rule</span>
+      <div class="callout-text">Negation detection active on all pages. <strong>ROS (Review of Systems)</strong> on page 2 — which is almost entirely negated — is fully suppressed.</div>
+    </div>
+  </div>
+
+  <div class="pages-col">
+    <div class="page">
+      <div class="page-badge">F6 · Page 1 of 2</div>
+      <div class="doc-title-block"><div class="doc-title">History &amp; Physical Note</div></div>
+      <div class="pt-info">
+        <div><span class="pt-label">Patient: </span><strong>Lorraine Vega</strong> &nbsp;|&nbsp; <span class="pt-label">DOS: </span>03/08/25</div>
+        <div><span class="pt-label">DOB: </span>11/19/1970 &nbsp;|&nbsp; <span class="pt-label">Age: </span>54 &nbsp;|&nbsp; <span class="pt-label">Gender: </span>Female</div>
+        <div><span class="pt-label">Provider: </span>Dr. Thomas Adeyemi, MD</div>
+      </div>
+      <span class="sec-head">Chief Complaint</span>
+      <div class="rec">Annual wellness exam. Patient reports fatigue and mild joint pain.</div>
+
+      <span class="sec-head">Past Medical History</span>
+      <div class="rec">Patient denies <span class="hl-neg">hypertension</span>. Reports <span class="hl-neg">no history of diabetes mellitus</span>. States <span class="hl-neg">no prior cardiac events</span>.</div>
+      <div class="rec" style="margin-top:6px;">Active conditions: Hypothyroidism (confirmed), Osteoarthritis of the knee (confirmed).</div>
+      <div class="fl m"></div>
+
+      <span class="sec-head">Family History</span>
+      <div class="rec">Mother with Type 2 Diabetes. Father with coronary artery disease. Patient herself <span class="hl-neg">denies any personal history of CAD</span>.</div>
+      <div class="fl l"></div><div class="fl m"></div>
+
+      <span class="sec-head">Assessment</span>
+      <div class="rec">1. Hypothyroidism — active, on Levothyroxine. 2. Osteoarthritis, bilateral knee — active. 3. Fatigue, unspecified.</div>
+      <div class="fl m"></div><div class="fl s"></div>
+
+      <div class="sig-block">
+        <div class="sig-line">Electronically Signed: Dr. Thomas Adeyemi, MD &nbsp; 03/08/25</div>
+      </div>
+    </div>
+
+    <div class="page">
+      <div class="page-badge">F6 · Page 2 of 2</div>
+      <div class="cont-note">H&amp;P Note — Continuation · Patient: Lorraine Vega · DOS: 03/08/25</div>
+      <span class="sec-head" style="margin-top:18px;">Review of Systems (ROS)</span>
+      <div class="rec">Constitutional: <span class="hl-neg">No fever</span>, <span class="hl-neg">no weight loss</span>. Cardiovascular: <span class="hl-neg">No chest pain</span>, <span class="hl-neg">no palpitations</span>, <span class="hl-neg">no edema</span>.</div>
+      <div class="rec" style="margin-top:6px;">Respiratory: <span class="hl-neg">No shortness of breath</span>, <span class="hl-neg">no cough</span>. GI: <span class="hl-neg">No nausea</span>, <span class="hl-neg">no vomiting</span>, <span class="hl-neg">no diarrhea</span>.</div>
+      <div class="rec" style="margin-top:6px;">Neurological: <span class="hl-neg">No headaches</span>, <span class="hl-neg">no dizziness</span>, <span class="hl-neg">no numbness</span>.</div>
+      <div class="fl m"></div>
+      <div style="margin-top:14px;padding:10px 12px;background:#eceff1;border:1px solid #b0bec5;border-radius:4px;font-family:'DM Sans',sans-serif;font-size:10px;color:#455a64;">
+        <strong>NLP Note:</strong> Entire Review of Systems section is negated. All 11 conditions detected in this section are suppressed. Zero conditions from ROS will be coded.
+      </div>
+      <div class="fl l"></div><div class="fl m"></div><div class="fl l"></div><div class="fl m"></div>
+      <div class="fl l"></div><div class="fl s"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     F7 — SECTION AWARENESS · PROGRESS NOTE
+══════════════════════════════════════════ -->
+<div class="feature-divider"></div>
+<div class="feature-header fh-f7">
+  <div class="fh-num" style="color:#66bb6a">F7</div>
+  <div class="fh-info">
+    <div class="fh-title">Document Section Awareness</div>
+    <div class="fh-doctype">Document Type: Progress Note</div>
+  </div>
+  <div class="fh-badge badge-f7">Section-Based Coding Weight</div>
+</div>
+
+<div class="two-page-wrap">
+  <div class="anno-col">
+    <div class="callout">
+      <span class="callout-tag ct-f7">◆ F7 — Section Detected</span>
+      <div class="callout-text">NLP identifies which <strong>section of the document</strong> it is reading — Subjective, Objective, Assessment, or Plan — before applying highlights.</div>
+    </div>
+    <div class="callout">
+      <span class="callout-tag ct-f7">◆ F7 — HIGH Weight</span>
+      <div class="callout-text"><strong style="color:#33691e">Assessment section</strong> carries the highest coding weight. Diagnoses here are primary codeable conditions — shown with <strong>green left border</strong>.</div>
+    </div>
+    <div class="callout">
+      <span class="callout-tag ct-f7">◆ F7 — LOW Weight</span>
+      <div class="callout-text"><strong>Subjective section</strong> carries low weight. Same disease term mentioned here is shown in <strong>grey</strong> — informational only, not primary coding target.</div>
+    </div>
+    <div class="callout" style="margin-top:310px;">
+      <span class="callout-tag ct-f7">◆ F7 — Page 2 Weight</span>
+      <div class="callout-text">If a diagnosis appears <strong>only in Plan</strong> and not in Assessment, the system flags it as a <strong>medium-weight reference</strong> — reviewer decides if it should be coded.</div>
+    </div>
+  </div>
+
+  <div class="pages-col">
+    <div class="page">
+      <div class="page-badge">F7 · Page 1 of 2</div>
+      <div class="doc-title-block"><div class="doc-title">Progress Note</div></div>
+      <div class="pt-info">
+        <div><span class="pt-label">Patient: </span><strong>James Okonkwo</strong> &nbsp;|&nbsp; <span class="pt-label">DOS: </span>01/17/25</div>
+        <div><span class="pt-label">DOB: </span>08/25/1958 &nbsp;|&nbsp; <span class="pt-label">Age: </span>66 &nbsp;|&nbsp; <span class="pt-label">Gender: </span>Male</div>
+        <div><span class="pt-label">Provider: </span>Dr. Helen Park, MD</div>
+      </div>
+
+      <span class="sec-head">Subjective <span class="sec-weight sw-low">LOW WEIGHT</span></span>
+      <div class="rec">Patient mentions he has been having <span class="hl-sec-lo">chest tightness</span> for 2 days. Also reports longstanding <span class="hl-sec-lo">back pain</span>. Both mentioned in passing — informational only.</div>
+      <div class="fl l"></div><div class="fl m"></div>
+
+      <span class="sec-head">Objective <span class="sec-weight sw-med">MEDIUM WEIGHT</span></span>
+      <div class="rec">BP: 155/95. HR: 80. Labs: LDL 188 mg/dL, HbA1c 8.2%. EKG: normal sinus rhythm.</div>
+      <div class="fl l"></div><div class="fl m"></div><div class="fl l"></div>
+
+      <span class="sec-head">Assessment <span class="sec-weight sw-high">HIGH WEIGHT — PRIMARY CODING</span></span>
+      <div class="rec">1. <span class="hl-sec-hi">Type 2 Diabetes Mellitus, uncontrolled</span> — primary diagnosis, codeable.</div>
+      <div class="rec" style="margin-top:6px;">2. <span class="hl-sec-hi">Essential Hypertension</span> — confirmed chronic condition, codeable.</div>
+      <div class="rec" style="margin-top:6px;">3. <span class="hl-sec-hi">Hyperlipidemia</span> — active, on statin therapy, codeable.</div>
+      <div class="fl s"></div>
+
+      <span class="sec-head">Plan <span class="sec-weight sw-med">MEDIUM WEIGHT</span></span>
+      <div class="rec">Increase Metformin. Add Amlodipine 5mg. Continue Atorvastatin. Cardiology referral for chest tightness workup.</div>
+      <div class="fl l"></div><div class="fl m"></div>
+
+      <div class="sig-block">
+        <div class="sig-line">Electronically Signed: Dr. Helen Park, MD &nbsp; 01/17/25</div>
+      </div>
+    </div>
+
+    <div class="page">
+      <div class="page-badge">F7 · Page 2 of 2</div>
+      <div class="cont-note">Progress Note — Continuation · Patient: James Okonkwo · DOS: 01/17/25</div>
+      <span class="sec-head" style="margin-top:18px;">Additional Plan Notes <span class="sec-weight sw-med">MEDIUM WEIGHT</span></span>
+      <div class="rec">Referral placed for cardiac workup. <span class="hl-sec-lo">Chest tightness</span> mentioned in Plan only — not confirmed in Assessment. Flagged for reviewer decision.</div>
+      <div style="margin-top:10px;padding:10px 12px;background:#f1f8e9;border:1px solid #a5d6a7;border-radius:4px;font-family:'DM Sans',sans-serif;font-size:10px;color:#2e7d32;margin-bottom:12px;">
+        <strong>NLP Section Note:</strong> "Chest tightness" appears in Plan only. Not confirmed in Assessment section. System flags as medium weight — reviewer must determine if this should be coded as a primary condition.
+      </div>
+      <div class="fl l"></div><div class="fl m"></div><div class="fl l"></div>
+      <div class="fl m"></div><div class="fl l"></div><div class="fl s"></div>
+      <div class="fl l"></div><div class="fl m"></div>
+
+      <div style="margin-top:20px; padding:12px 14px; background:#e8f5e9; border:1.5px solid #66bb6a; border-radius:6px; font-family:'DM Sans',sans-serif; font-size:10.5px; color:#1b5e20;">
+        <strong>Section Weight Summary for this Record:</strong><br><br>
+        <span class="sec-weight sw-high">HIGH</span> &nbsp; Assessment → 3 confirmed codeable diagnoses<br><br>
+        <span class="sec-weight sw-med">MED</span> &nbsp; Objective + Plan → Supporting evidence, 1 flagged for review<br><br>
+        <span class="sec-weight sw-low">LOW</span> &nbsp; Subjective → 2 informational mentions, not coded
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer-bar">
+  <span>Jaysinh Dabhi · QA Analyst </span>
+  <span>NLP Enhancement Proposal · 7 Features · 14 Pages</span>
+</div>
+
+</body>
+</html>
