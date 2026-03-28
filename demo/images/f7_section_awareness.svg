@@ -1,0 +1,80 @@
+<svg width="460" height="285" viewBox="0 0 460 285" xmlns="http://www.w3.org/2000/svg" font-family="Georgia, serif">
+  <!-- Background -->
+  <rect width="460" height="285" fill="#2a2a2a"/>
+
+  <!-- Feature badge strip -->
+  <rect width="460" height="36" fill="#33691e"/>
+  <text x="16" y="23" font-family="monospace" font-size="12" font-weight="700" fill="white">F7 — Document Section Awareness</text>
+  <text x="444" y="23" font-family="monospace" font-size="10" fill="white" text-anchor="end">Page 1 of 1</text>
+
+  <!-- Paper -->
+  <rect x="16" y="44" width="428" height="233" rx="2" fill="#fafaf8" filter="url(#shadow)"/>
+  <defs>
+    <filter id="shadow"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity="0.25"/></filter>
+  </defs>
+
+  <!-- Document Title -->
+  <text x="230" y="80" text-anchor="middle" font-size="13" font-weight="700" fill="#111"></text>
+  <line x1="36" y1="88" x2="424" y2="88" stroke="#ccc" stroke-width="1"/>
+
+  
+  <text x="207" y="76" text-anchor="middle" font-size="13" font-weight="700" fill="#111">Progress Note</text>
+  <line x1="36" y1="84" x2="420" y2="84" stroke="#ccc" stroke-width="1"/>
+
+  <text x="36" y="100" font-size="9" fill="#888">Patient:</text>
+  <text x="80" y="100" font-size="9" font-weight="700" fill="#111">James Okonkwo</text>
+
+  <!-- SUBJECTIVE - LOW -->
+  <text x="36" y="116" font-family="monospace" font-size="8" fill="#999" letter-spacing="1">SUBJECTIVE</text>
+  <rect x="114" y="107" width="60" height="11" rx="2" fill="#eceff1" stroke="#90a4ae" stroke-width="1"/>
+  <text x="117" y="116" font-family="monospace" font-size="7.5" fill="#546e7a" font-weight="700">LOW WEIGHT</text>
+  <line x1="36" y1="119" x2="295" y2="119" stroke="#e0e0dc" stroke-width="0.5"/>
+  <text x="36" y="133" font-size="9" fill="#aaa">Patient mentions</text>
+  <rect x="120" y="124" width="65" height="12" rx="0" fill="#fafafa" stroke="#bdbdbd" stroke-width="1.5" stroke-dasharray="0"/>
+  <rect x="120" y="124" width="3" height="12" fill="#bdbdbd"/>
+  <text x="126" y="134" font-size="9" fill="#bbb">chest tightness</text>
+  <text x="188" y="133" font-size="9" fill="#aaa">in passing.</text>
+
+  <!-- ASSESSMENT - HIGH -->
+  <text x="36" y="154" font-family="monospace" font-size="8" fill="#2e7d32" letter-spacing="1">ASSESSMENT</text>
+  <rect x="116" y="145" width="68" height="11" rx="2" fill="#c8e6c9" stroke="#388e3c" stroke-width="1"/>
+  <text x="119" y="154" font-family="monospace" font-size="7.5" fill="#1b5e20" font-weight="700">HIGH WEIGHT ★</text>
+  <line x1="36" y1="157" x2="295" y2="157" stroke="#a5d6a7" stroke-width="1"/>
+
+  <!-- High weight diagnoses -->
+  <text x="36" y="171" font-size="9" fill="#333">1.</text>
+  <rect x="46" y="161" width="150" height="13" rx="0" fill="#f1f8e9" stroke="#33691e" stroke-width="1.5"/>
+  <rect x="46" y="161" width="3" height="13" fill="#33691e"/>
+  <text x="52" y="171" font-size="9" font-weight="600" fill="#1b5e20">T2DM, uncontrolled</text>
+  <text x="36" y="187" font-size="9" fill="#333">2.</text>
+  <rect x="46" y="177" width="130" height="13" rx="0" fill="#f1f8e9" stroke="#33691e" stroke-width="1.5"/>
+  <rect x="46" y="177" width="3" height="13" fill="#33691e"/>
+  <text x="52" y="187" font-size="9" font-weight="600" fill="#1b5e20">Essential Hypertension</text>
+  <text x="36" y="203" font-size="9" fill="#333">3.</text>
+  <rect x="46" y="193" width="100" height="13" rx="0" fill="#f1f8e9" stroke="#33691e" stroke-width="1.5"/>
+  <rect x="46" y="193" width="3" height="13" fill="#33691e"/>
+  <text x="52" y="203" font-size="9" font-weight="600" fill="#1b5e20">Hyperlipidemia</text>
+
+  <!-- Right callout -->
+  <line x1="310" y1="178" x2="340" y2="178" stroke="#33691e" stroke-width="1.5"/>
+  <polygon points="340,175 346,178 340,181" fill="#33691e"/>
+  <rect x="348" y="155" width="105" height="60" rx="3" fill="#f1f8e9" stroke="#33691e" stroke-width="1"/>
+  <text x="354" y="167" font-size="7.5" fill="#1b5e20" font-weight="700">SECTION WEIGHT</text>
+  <text x="354" y="178" font-size="7" fill="#555">Assessment = HIGH ★</text>
+  <text x="354" y="188" font-size="7" fill="#555">Objective = MEDIUM</text>
+  <text x="354" y="198" font-size="7" fill="#555">Subjective = LOW</text>
+  <text x="354" y="208" font-size="7" fill="#555">Plan = MEDIUM</text>
+
+  <!-- PLAN - MEDIUM -->
+  <text x="36" y="224" font-family="monospace" font-size="8" fill="#e65100" letter-spacing="1">PLAN</text>
+  <rect x="74" y="215" width="72" height="11" rx="2" fill="#fff9c4" stroke="#f9a825" stroke-width="1"/>
+  <text x="77" y="224" font-family="monospace" font-size="7.5" fill="#e65100" font-weight="700">MEDIUM WEIGHT</text>
+  <line x1="36" y1="227" x2="295" y2="227" stroke="#f9a825" stroke-width="0.5"/>
+  <rect x="36" y="233" width="240" height="7" rx="2" fill="#ddd"/>
+  <rect x="36" y="245" width="180" height="7" rx="2" fill="#ddd"/>
+
+
+  <!-- Footer -->
+  <rect x="16" y="265" width="428" height="16" fill="#f0f0ee"/>
+  <text x="26" y="276" font-family="monospace" font-size="7" fill="#999">Jaysinh Dabhi · QA Analyst · Advantmed · NLP Enhancement Proposal</text>
+</svg>

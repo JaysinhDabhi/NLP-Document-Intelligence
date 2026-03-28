@@ -1,0 +1,107 @@
+<svg width="700" height="420" viewBox="0 0 700 420" xmlns="http://www.w3.org/2000/svg" font-family="monospace, sans-serif">
+  <rect width="700" height="420" fill="#0d1117"/>
+
+  <text x="350" y="34" text-anchor="middle" font-size="16" font-weight="700" fill="#f0f6fc" font-family="sans-serif">Document-Type-Aware NLP Architecture</text>
+  <text x="350" y="52" text-anchor="middle" font-size="10" fill="#8b949e">Jaysinh Dabhi · NLP Enhancement Proposal</text>
+
+  <!-- Step 1: Document Input -->
+  <rect x="30" y="75" width="120" height="50" rx="6" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+  <text x="90" y="96" text-anchor="middle" font-size="9" fill="#58a6ff" font-weight="700">STEP 1</text>
+  <text x="90" y="110" text-anchor="middle" font-size="9" fill="#e6edf3">Document</text>
+  <text x="90" y="122" text-anchor="middle" font-size="9" fill="#e6edf3">Input / Upload</text>
+
+  <!-- Arrow -->
+  <line x1="150" y1="100" x2="178" y2="100" stroke="#30363d" stroke-width="2"/>
+  <polygon points="178,96 186,100 178,104" fill="#30363d"/>
+
+  <!-- Step 2: Title Detection -->
+  <rect x="186" y="75" width="120" height="50" rx="6" fill="#1e3a5f" stroke="#1f6feb" stroke-width="1.5"/>
+  <text x="246" y="96" text-anchor="middle" font-size="9" fill="#58a6ff" font-weight="700">STEP 2 — F2</text>
+  <text x="246" y="110" text-anchor="middle" font-size="9" fill="#e6edf3">Title-Based</text>
+  <text x="246" y="122" text-anchor="middle" font-size="9" fill="#e6edf3">Type Detection</text>
+
+  <!-- Arrow -->
+  <line x1="306" y1="100" x2="334" y2="100" stroke="#30363d" stroke-width="2"/>
+  <polygon points="334,96 342,100 334,104" fill="#30363d"/>
+
+  <!-- Step 3: Rule Engine -->
+  <rect x="342" y="68" width="140" height="64" rx="6" fill="#2d1b69" stroke="#7957d5" stroke-width="1.5"/>
+  <text x="412" y="89" text-anchor="middle" font-size="9" fill="#a5b4fc" font-weight="700">STEP 3 — RULE ENGINE</text>
+  <text x="412" y="102" text-anchor="middle" font-size="8" fill="#c4b5fd">Progress Note rules</text>
+  <text x="412" y="114" text-anchor="middle" font-size="8" fill="#c4b5fd">ER Note rules</text>
+  <text x="412" y="126" text-anchor="middle" font-size="8" fill="#c4b5fd">Discharge Summary rules</text>
+
+  <!-- Arrow -->
+  <line x1="482" y1="100" x2="510" y2="100" stroke="#30363d" stroke-width="2"/>
+  <polygon points="510,96 518,100 510,104" fill="#30363d"/>
+
+  <!-- Step 4: NLP Output -->
+  <rect x="518" y="75" width="150" height="50" rx="6" fill="#1a3a2a" stroke="#3fb950" stroke-width="1.5"/>
+  <text x="593" y="96" text-anchor="middle" font-size="9" fill="#3fb950" font-weight="700">STEP 4 — OUTPUT</text>
+  <text x="593" y="110" text-anchor="middle" font-size="9" fill="#e6edf3">Smart Highlighted</text>
+  <text x="593" y="122" text-anchor="middle" font-size="9" fill="#e6edf3">Medical Record</text>
+
+  <!-- Feature pills row -->
+  <text x="350" y="162" text-anchor="middle" font-size="10" fill="#8b949e" font-family="sans-serif">Features Applied by Rule Engine</text>
+
+  <!-- F1 -->
+  <rect x="30" y="172" width="90" height="32" rx="4" fill="#332700" stroke="#f9a825" stroke-width="1"/>
+  <text x="75" y="185" text-anchor="middle" font-size="8" fill="#f9a825" font-weight="700">F1</text>
+  <text x="75" y="197" text-anchor="middle" font-size="7.5" fill="#e6edf3">Provider Highlight</text>
+  <!-- F2 -->
+  <rect x="130" y="172" width="90" height="32" rx="4" fill="#0a1929" stroke="#1e88e5" stroke-width="1"/>
+  <text x="175" y="185" text-anchor="middle" font-size="8" fill="#1e88e5" font-weight="700">F2</text>
+  <text x="175" y="197" text-anchor="middle" font-size="7.5" fill="#e6edf3">Title Detection</text>
+  <!-- F3 -->
+  <rect x="230" y="172" width="90" height="32" rx="4" fill="#2a0a3a" stroke="#ab47bc" stroke-width="1"/>
+  <text x="275" y="185" text-anchor="middle" font-size="8" fill="#ab47bc" font-weight="700">F3</text>
+  <text x="275" y="197" text-anchor="middle" font-size="7.5" fill="#e6edf3">Combo Code</text>
+  <!-- F4 -->
+  <rect x="330" y="172" width="90" height="32" rx="4" fill="#2a0a0a" stroke="#ef5350" stroke-width="1"/>
+  <text x="375" y="185" text-anchor="middle" font-size="8" fill="#ef5350" font-weight="700">F4</text>
+  <text x="375" y="197" text-anchor="middle" font-size="7.5" fill="#e6edf3">Acute Blocked</text>
+  <!-- F5 -->
+  <rect x="430" y="172" width="90" height="32" rx="4" fill="#2a1500" stroke="#ff7043" stroke-width="1"/>
+  <text x="475" y="185" text-anchor="middle" font-size="8" fill="#ff7043" font-weight="700">F5</text>
+  <text x="475" y="197" text-anchor="middle" font-size="7.5" fill="#e6edf3">Dupe Blocked</text>
+  <!-- F6 -->
+  <rect x="530" y="172" width="90" height="32" rx="4" fill="#1a2025" stroke="#78909c" stroke-width="1"/>
+  <text x="575" y="185" text-anchor="middle" font-size="8" fill="#78909c" font-weight="700">F6</text>
+  <text x="575" y="197" text-anchor="middle" font-size="7.5" fill="#e6edf3">Negation</text>
+  <!-- F7 -->
+  <rect x="280" y="215" width="140" height="32" rx="4" fill="#0a1f0a" stroke="#66bb6a" stroke-width="1"/>
+  <text x="350" y="228" text-anchor="middle" font-size="8" fill="#66bb6a" font-weight="700">F7</text>
+  <text x="350" y="240" text-anchor="middle" font-size="7.5" fill="#e6edf3">Section Awareness</text>
+
+  <!-- Industries section -->
+  <text x="350" y="280" text-anchor="middle" font-size="11" fill="#8b949e" font-family="sans-serif">Cross-Industry Applications</text>
+  <line x1="80" y1="286" x2="270" y2="286" stroke="#21262d" stroke-width="1"/>
+  <line x1="430" y1="286" x2="620" y2="286" stroke="#21262d" stroke-width="1"/>
+
+  <!-- Industry chips -->
+  <rect x="30" y="296" width="90" height="24" rx="12" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+  <text x="75" y="312" text-anchor="middle" font-size="8.5" fill="#e6edf3">🏥 Healthcare</text>
+
+  <rect x="132" y="296" width="80" height="24" rx="12" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+  <text x="172" y="312" text-anchor="middle" font-size="8.5" fill="#e6edf3">⚖ Legal</text>
+
+  <rect x="224" y="296" width="88" height="24" rx="12" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+  <text x="268" y="312" text-anchor="middle" font-size="8.5" fill="#e6edf3">🏦 Banking</text>
+
+  <rect x="324" y="296" width="88" height="24" rx="12" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+  <text x="368" y="312" text-anchor="middle" font-size="8.5" fill="#e6edf3">🛡 Insurance</text>
+
+  <rect x="424" y="296" width="80" height="24" rx="12" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+  <text x="464" y="312" text-anchor="middle" font-size="8.5" fill="#e6edf3">📦 Logistics</text>
+
+  <rect x="516" y="296" width="80" height="24" rx="12" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+  <text x="556" y="312" text-anchor="middle" font-size="8.5" fill="#e6edf3">🏛 Gov / HR</text>
+
+  <!-- Core principle box -->
+  <rect x="30" y="336" width="640" height="50" rx="6" fill="#161b22" stroke="#3fb950" stroke-width="1"/>
+  <text x="350" y="355" text-anchor="middle" font-size="11" fill="#3fb950" font-weight="700" font-family="sans-serif">Core Principle</text>
+  <text x="350" y="373" text-anchor="middle" font-size="10" fill="#8b949e" font-family="sans-serif">"Detect the document type first — then apply document-specific NLP rules."</text>
+
+  <!-- Author -->
+  <text x="350" y="408" text-anchor="middle" font-size="8" fill="#484f58" font-family="sans-serif">© 2024 Jaysinh Dabhi · github.com/jaysinhd · All rights reserved</text>
+</svg>

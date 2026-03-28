@@ -1,0 +1,66 @@
+<svg width="460" height="320" viewBox="0 0 460 320" xmlns="http://www.w3.org/2000/svg" font-family="Georgia, serif">
+  <!-- Background -->
+  <rect width="460" height="320" fill="#2a2a2a"/>
+
+  <!-- Feature badge strip -->
+  <rect width="460" height="36" fill="#1565c0"/>
+  <text x="16" y="23" font-family="monospace" font-size="12" font-weight="700" fill="white">F2 — Title-Based Encounter Type Detection</text>
+  <text x="444" y="23" font-family="monospace" font-size="10" fill="white" text-anchor="end">Page 1 of 1</text>
+
+  <!-- Paper -->
+  <rect x="16" y="44" width="428" height="268" rx="2" fill="#fafaf8" filter="url(#shadow)"/>
+  <defs>
+    <filter id="shadow"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity="0.25"/></filter>
+  </defs>
+
+  <!-- Document Title -->
+  <text x="230" y="80" text-anchor="middle" font-size="13" font-weight="700" fill="#111"></text>
+  <line x1="36" y1="88" x2="424" y2="88" stroke="#ccc" stroke-width="1"/>
+
+  
+  <!-- Title with blue highlight -->
+  <rect x="120" y="68" width="175" height="18" rx="3" fill="#e3f2fd" stroke="#1565c0" stroke-width="2"/>
+  <text x="207" y="81" text-anchor="middle" font-size="13" font-weight="700" fill="#0d47a1">Emergency Room Note</text>
+
+  <!-- Detection banner -->
+  <rect x="36" y="93" width="295" height="16" rx="2" fill="#e3f2fd" stroke="#90caf9" stroke-width="1"/>
+  <text x="44" y="104" font-family="monospace" font-size="8" fill="#1565c0" font-weight="700">▶ ENCOUNTER DETECTED: EMERGENCY · ED RULE SET LOADED</text>
+
+  <!-- Callout right -->
+  <line x1="331" y1="101" x2="355" y2="101" stroke="#1565c0" stroke-width="1.5"/>
+  <polygon points="355,98 361,101 355,104" fill="#1565c0"/>
+  <rect x="363" y="90" width="90" height="34" rx="3" fill="#e3f2fd" stroke="#1565c0" stroke-width="1"/>
+  <text x="368" y="101" font-size="7.5" fill="#0d47a1" font-weight="700">TITLE SCANNED FIRST</text>
+  <text x="368" y="111" font-size="7" fill="#555">Doc type: Emergency</text>
+  <text x="368" y="120" font-size="7" fill="#555">Rules: ED ICD-10 set</text>
+
+  <line x1="36" y1="118" x2="295" y2="118" stroke="#e8e8e4" stroke-width="0.5"/>
+
+  <!-- Patient info -->
+  <text x="36" y="132" font-size="9" fill="#888">Patient:</text>
+  <text x="80" y="132" font-size="9" font-weight="700" fill="#111">Amelia Foster</text>
+  <text x="36" y="146" font-size="9" fill="#888">Provider:</text>
+  <text x="80" y="146" font-size="9" fill="#333">Dr. Kevin Walsh, MD</text>
+
+  <text x="36" y="164" font-family="monospace" font-size="8" fill="#999" letter-spacing="1">CHIEF COMPLAINT</text>
+  <line x1="36" y1="167" x2="295" y2="167" stroke="#e0e0dc" stroke-width="0.5"/>
+  <text x="36" y="181" font-size="9" fill="#222">Sudden onset chest pain radiating to left arm.</text>
+  <rect x="36" y="188" width="220" height="7" rx="2" fill="#ddd"/>
+  <rect x="36" y="200" width="170" height="7" rx="2" fill="#ddd"/>
+
+  <text x="36" y="220" font-family="monospace" font-size="8" fill="#999" letter-spacing="1">ASSESSMENT &amp; PLAN</text>
+  <line x1="36" y1="223" x2="295" y2="223" stroke="#e0e0dc" stroke-width="0.5"/>
+  <rect x="36" y="229" width="250" height="7" rx="2" fill="#ddd"/>
+  <rect x="36" y="241" width="200" height="7" rx="2" fill="#ddd"/>
+  <rect x="36" y="253" width="150" height="7" rx="2" fill="#ddd"/>
+
+  <!-- Rule inheritance note -->
+  <rect x="36" y="268" width="295" height="22" rx="2" fill="#e8f5e9" stroke="#a5d6a7" stroke-width="1"/>
+  <text x="44" y="278" font-size="7.5" fill="#2e7d32" font-weight="700">✓ All NLP highlights on this record follow ED-specific ICD-10 rules</text>
+  <text x="44" y="287" font-size="7" fill="#555">Encounter type inherited across all pages · No re-detection needed</text>
+
+
+  <!-- Footer -->
+  <rect x="16" y="300" width="428" height="16" fill="#f0f0ee"/>
+  <text x="26" y="311" font-family="monospace" font-size="7" fill="#999">Jaysinh Dabhi · QA Analyst · Advantmed · NLP Enhancement Proposal</text>
+</svg>

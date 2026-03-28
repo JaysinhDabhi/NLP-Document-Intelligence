@@ -1,0 +1,76 @@
+<svg width="460" height="320" viewBox="0 0 460 320" xmlns="http://www.w3.org/2000/svg" font-family="Georgia, serif">
+  <!-- Background -->
+  <rect width="460" height="320" fill="#2a2a2a"/>
+
+  <!-- Feature badge strip -->
+  <rect width="460" height="36" fill="#e65100"/>
+  <text x="16" y="23" font-family="monospace" font-size="12" font-weight="700" fill="white">F1 — Provider Information Highlight</text>
+  <text x="444" y="23" font-family="monospace" font-size="10" fill="white" text-anchor="end">Page 1 of 1</text>
+
+  <!-- Paper -->
+  <rect x="16" y="44" width="428" height="268" rx="2" fill="#fafaf8" filter="url(#shadow)"/>
+  <defs>
+    <filter id="shadow"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity="0.25"/></filter>
+  </defs>
+
+  <!-- Document Title -->
+  <text x="230" y="80" text-anchor="middle" font-size="13" font-weight="700" fill="#111">Progress Note</text>
+  <line x1="36" y1="88" x2="424" y2="88" stroke="#ccc" stroke-width="1"/>
+
+  
+  <!-- Patient info -->
+  <text x="36" y="106" font-size="9" fill="#888">Patient:</text>
+  <text x="80" y="106" font-size="9" font-weight="700" fill="#111">Marcus Rivera</text>
+  <text x="180" y="106" font-size="9" fill="#888">DOS: 09/12/24</text>
+
+  <!-- Provider row - VALID (yellow highlight) -->
+  <text x="36" y="122" font-size="9" fill="#888">Provider:</text>
+  <rect x="80" y="112" width="130" height="13" rx="2" fill="#fff9c4" stroke="#f9a825" stroke-width="1.5"/>
+  <text x="83" y="122" font-size="9" font-weight="600" fill="#333">Dr. Priya Nair, MD</text>
+  <rect x="216" y="113" width="74" height="11" rx="2" fill="#fff9c4" stroke="#f9a825" stroke-width="1"/>
+  <text x="219" y="121" font-family="monospace" font-size="7.5" fill="#5d4037">NPI: 1023847560</text>
+
+  <!-- F1 callout arrow -->
+  <line x1="310" y1="118" x2="340" y2="118" stroke="#f9a825" stroke-width="1.5"/>
+  <polygon points="340,115 346,118 340,121" fill="#f9a825"/>
+  <rect x="348" y="108" width="95" height="22" rx="3" fill="#fff9c4" stroke="#f9a825" stroke-width="1"/>
+  <text x="353" y="117" font-size="7.5" fill="#e65100" font-weight="700">✓ VALID PROVIDER</text>
+  <text x="353" y="126" font-size="7" fill="#888">MD detected · NPI tagged</text>
+
+  <line x1="36" y1="132" x2="455" y2="132" stroke="#e8e8e4" stroke-width="0.5"/>
+
+  <!-- Sections -->
+  <text x="36" y="148" font-family="monospace" font-size="8" fill="#999" letter-spacing="1">SUBJECTIVE</text>
+  <line x1="36" y1="151" x2="295" y2="151" stroke="#e0e0dc" stroke-width="0.5"/>
+  <rect x="36" y="157" width="240" height="7" rx="2" fill="#ddd"/>
+  <rect x="36" y="169" width="190" height="7" rx="2" fill="#ddd"/>
+  <rect x="36" y="181" width="260" height="7" rx="2" fill="#ddd"/>
+
+  <text x="36" y="202" font-family="monospace" font-size="8" fill="#999" letter-spacing="1">ASSESSMENT</text>
+  <line x1="36" y1="205" x2="295" y2="205" stroke="#e0e0dc" stroke-width="0.5"/>
+  <text x="36" y="220" font-size="9" fill="#222">1. Type 2 Diabetes Mellitus, uncontrolled.</text>
+  <text x="36" y="234" font-size="9" fill="#222">2. Hypertension, Stage 1.</text>
+
+  <!-- Signature section -->
+  <line x1="36" y1="255" x2="295" y2="255" stroke="#ccc" stroke-width="0.5"/>
+  <text x="36" y="268" font-size="8.5" fill="#555">Electronically Signed:</text>
+  <rect x="140" y="259" width="120" height="13" rx="2" fill="#fff9c4" stroke="#f9a825" stroke-width="1.5"/>
+  <text x="143" y="269" font-size="8.5" font-weight="600" fill="#333">Dr. Priya Nair, MD</text>
+
+  <!-- INVALID provider (red) -->
+  <text x="36" y="288" font-size="8.5" fill="#555">Co-signed:</text>
+  <rect x="88" y="279" width="100" height="13" rx="2" fill="#ffebee" stroke="#c62828" stroke-width="1.5"/>
+  <text x="91" y="289" font-size="8.5" fill="#c62828">Janet Moss, RN</text>
+
+  <!-- Invalid callout -->
+  <line x1="310" y1="285" x2="340" y2="285" stroke="#c62828" stroke-width="1.5"/>
+  <polygon points="340,282 346,285 340,288" fill="#c62828"/>
+  <rect x="348" y="276" width="105" height="22" rx="3" fill="#ffebee" stroke="#c62828" stroke-width="1"/>
+  <text x="353" y="285" font-size="7.5" fill="#c62828" font-weight="700">✗ INVALID PROVIDER</text>
+  <text x="353" y="294" font-size="7" fill="#888">RN not accepted · Blocked</text>
+
+
+  <!-- Footer -->
+  <rect x="16" y="300" width="428" height="16" fill="#f0f0ee"/>
+  <text x="26" y="311" font-family="monospace" font-size="7" fill="#999">Jaysinh Dabhi · QA Analyst · Advantmed · NLP Enhancement Proposal</text>
+</svg>
