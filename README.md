@@ -15,10 +15,10 @@
 | Field | Detail |
 |---|---|
 | **Author** | Jaysinh Dabhi |
-| **Profession** | Quality Analyst — Advantmed, Gandhinagar, Gujarat, India |
-| **Concept Origin** | Developed from firsthand experience as a Medical Records Reviewer (MRR) combined with frontend development expertise |
+| **Profession** | Quality Analyst | Front-End developer | UI-UX Designer |
+| **Concept Origin** | Developed from firsthand experience as a Medical Records Reviewer (MRR), combined with frontend development expertise |
 | **First Published** | 2024 |
-| **Contact** | [LinkedIn](https://www.linkedin.com/in/jaysinhd) · [GitHub](https://github.com/jaysinhd) |
+| **Contact** | [LinkedIn](https://www.linkedin.com/in/jaysinhdabhi23/) · [GitHub](https://github.com/jaysinhdabhi) |
 
 > ⚠️ **Intellectual Property Notice:** The concept, feature design, documentation, and visual demonstrations in this repository are the original work of Jaysinh Dabhi. The core idea — document-type-aware NLP rule application — and its 7-feature implementation framework were conceived, designed, and documented by the author. Unauthorized reproduction for commercial purposes without attribution is prohibited. See [LICENSE](LICENSE) for full terms.
 
@@ -328,7 +328,7 @@ nlp-document-intelligence/
 ├── docs/
 │   ├── FEATURE_SPEC.md               ← Detailed technical specification per feature
 │   ├── INDUSTRY_USECASES.md          ← Expanded cross-industry use case documentation
-│   └── PROPOSAL.md                   ← Original internal proposal (Advantmed, 2024)
+│   └── PROPOSAL.md                   ← Original internal proposal (2026)
 │
 ├── src/
 │   └── prototype/                    ← (Coming soon) React prototype demo
@@ -373,8 +373,8 @@ nlp-document-intelligence/
 
 **Creative Commons Attribution 4.0 International (CC BY 4.0)**
 
-© 2024 Jaysinh Dabhi. You are free to share and adapt this material for any purpose, provided you give appropriate credit to **Jaysinh Dabhi** as the original author, provide a link to this repository, and indicate if changes were made.
+© 2026 Jaysinh Dabhi. You are free to share and adapt this material for any purpose, provided you give appropriate credit to **Jaysinh Dabhi** as the original author, provide a link to this repository, and indicate if changes were made.
 
-> This license covers the concept documentation, feature designs, visual demonstrations, and written specifications in this repository. It does not grant rights to any proprietary systems at Advantmed or any other company.
+> This license covers the concept documentation, feature designs, visual demonstrations, and written specifications in this repository. It does not grant rights to any proprietary systems at any other company.
 
 ---
